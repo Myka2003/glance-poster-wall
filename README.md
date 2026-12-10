@@ -47,7 +47,8 @@ POST {Grafana}/api/ds/query
 ## 设计原则（与 lifelog 四层结构对齐）
 
 - **同一套模板复制多份**：四媒介只差 SQL 的 `medium` 过滤与标题，版式/CSS 零改动。
-- **行高恒定**：副行/评价行 `min-height` 占位，有无值都不塌陷；短评空时 `&nbsp;` 占位。
+- **行高恒定**：评价行 `min-height` 占位，有无值都不塌陷；短评空时 `&nbsp;` 占位。
+- **简洁优先**：格下只留一行（短评 + 星星），不渲染标题/原名/年份副行（对照 Letterboxd 墙面：海报下仅评分行）；需要标题时去条目卡（rating-card）。封面细白边 + 柔影按海报宽缩放（见 CSS 注释）。
 - **星按分点亮**：5 颗固定，`ge` 逐颗判断（亮=`color-positive`，暗=`text-subdue`）；
   模板函数以 Glance `widget-custom-api.go` FuncMap 为准（无 `slice/le`）。
 - **派生只读**：数值来自你查询提供的派生结果，组件本身不查原始层、不写东西。
