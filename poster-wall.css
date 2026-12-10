@@ -40,14 +40,6 @@
   display: block;
   border-radius: inherit;
 }
-.lifelog-poster-cover::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 var(--lifelog-frame-w) var(--lifelog-frame-c);
-  pointer-events: none;
-}
 .lifelog-poster-meta {
   display: flex;
   flex-direction: column;
@@ -172,3 +164,21 @@
   }
   .lifelog-poster-cover { border-radius: clamp(2px, 3cqw, 5px); }
 }
+
+/* 悬停渐暗（仅海报墙）：鼠标经过的海报卡整卡渐暗表示选中。
+ * 用 ::before 遮罩承接暗色（img 本身不动），200ms 过渡；无 hover 设备（触屏）不触发。
+ * 常驻细白边已按要求去掉（仅列表条保留），墙面只留柔影。 */
+.lifelog-poster-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(0, 0, 0, 0);
+  transition: background-color .2s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+/* 不按 (hover:hover) 门控：真机 Chrome/无头默认报 hover:none 会误杀桌面悬停；
+       触屏没有 hover 指针，自然不会误触发，反而安全。 */
+.lifelog-poster-cover:hover::before { background: rgba(0, 0, 0, 0.28); }
+.lifelog-poster-cover:focus-visible::before { background: rgba(0, 0, 0, 0.28); }
