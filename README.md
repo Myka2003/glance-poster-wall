@@ -51,4 +51,6 @@ POST {Grafana}/api/ds/query
 - **星按分点亮**：5 颗固定，`ge` 逐颗判断（亮=`color-positive`，暗=`text-subdue`）；
   模板函数以 Glance `widget-custom-api.go` FuncMap 为准（无 `slice/le`）。
 - **派生只读**：数值来自你查询提供的派生结果，组件本身不查原始层、不写东西。
-- **标签分页**：Glance 无真分页参数，`type: group` 标签即分页单位；墙内条数用 SQL `LIMIT` 控制密度。
+- **客户端分页（上下页）**：服务端一次取满（部署 SQL `LIMIT 72`），模板发一方式 radio 页码（单组 `pw-*`，每卡 `pwId`/`pwName` 唯一），CSS 用 `:has()` + `nth-child` 按容器断点切片（桌面 24 条/页、手机 6 条/页）；上一页/下一页为相邻页 label，首页无上一页、末页无下一页。
+- **尺寸三档**：`>1100px` 容器 8 列海报约 150px（圆角 5px）；`651~1100px` 约 118px（圆角 4px）；`≤650px` 2 列（圆角 5px）。字号全档 `h6`（头部 `h2`），圆角随海报宽缩放。
+- **标准高度**：每页固定 3 行，墙体 `min-height` 按三行高兜底（桌面 calc / 手机 calc），末页不足不塌陷、切页不跳高。
